@@ -1,0 +1,15 @@
+name: GH Actions Probe
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  gh-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe
+        run: |
+          uname -a
+          echo "NPROC=$(nproc)"
+          free -m
+          df -h /
+          curl -fsS https://ipinfo.io/json
