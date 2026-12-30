@@ -1,0 +1,15 @@
+name: Runner Probe
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  sengi-probe:
+    runs-on: sengi-basic-8-ubuntu-2404
+    steps:
+      - name: Check specs and GeoIP
+        run: |
+          uname -a
+          echo "NPROC=$(nproc)"
+          free -m
+          df -h /
+          curl -fsS https://ipinfo.io/json
